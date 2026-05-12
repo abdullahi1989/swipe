@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Carousel</title>
+
+</head>
+<body>
+
+  <div class="container">
+  <img id="carouselImage" src="https://picsum.photos/id/237/400/300">
+    <div class="buttons">
+      <button onclick="previousImage()">Previous</button>
+      <button onclick="nextImage()">Next</button>
+    </div>
+
+  </div>
+
+</body>
+<style>
+  body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: lightgray;
+}
+
+.container{
+    text-align: center;
+}
+
+img{
+    width: 400px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+button{
+    margin-top: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+</style>
+</html>
+<script>
+
+  let images = [
+  "https://picsum.photos/id/237/400/300",
+  "https://picsum.photos/id/238/400/300",
+  "https://picsum.photos/id/239/400/300",
+  "https://picsum.photos/id/240/400/300",
+  "https://picsum.photos/id/241/400/300"
+]
+
+let currentIndex = 0
+
+let carouselImage = document.getElementById("carouselImage")
+
+function nextImage() {
+  currentIndex++
+
+  if (currentIndex >= images.length) {
+    currentIndex = 0
+  }
+
+  carouselImage.src = images[currentIndex]
+}
+
+function prevImage() {
+  currentIndex--
+
+  if (currentIndex < 0) {
+    currentIndex = images.length - 1
+  }
+
+  carouselImage.src = images[currentIndex]
+}
+</script>
